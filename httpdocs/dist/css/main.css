@@ -3805,3 +3805,50 @@ details[open] > .dl-toggle .dl-arrow {
 .validation-list .validation-arrow {
   font-size: 0.95rem;
 }
+
+/* Papers (About Us > Validation): layout only. Visual styles come from existing
+   classes: .subsection-title, .dl-issue-type-badge, .video-lightbox,
+   .dl-code-block and .dl-copy-btn. */
+.validation-section .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.pub-toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(2rem, 8vw, 4rem);
+  margin-bottom: 2rem;
+}
+
+.pub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+
+/* Same size as the Contact Us list (.contact-list li) */
+.pub-mentions {
+  font-size: 0.9rem;
+}
+
+/* Desktop: authors, venue and year on their own line under the title.
+   Mobile (the site's 768px breakpoint) keeps them inline after a dot. */
+@media (min-width: 769px) {
+  .pub-mention-sep {
+    display: none;
+  }
+
+  .pub-mention-meta {
+    display: block;
+  }
+}
+
+.pub-cite-dialog {
+  max-width: min(760px, 92vw);
+}
+
+.pub-cite-dialog .dl-code-block {
+  margin: 0;
+}
