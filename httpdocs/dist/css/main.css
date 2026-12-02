@@ -3853,6 +3853,47 @@ details[open] > .dl-toggle .dl-arrow {
   max-width: min(760px, 92vw);
 }
 
-.pub-cite-dialog .dl-code-block {
+/* Cite popup: an APA line and a BibTeX block, each with a label and its own
+   Copy button above it (GitHub's "Cite this repository" / Google Scholar's
+   "Cite" layout). Panel is .wallet-card; labels are .validation-kicker. */
+.pub-cite-panel {
+  text-align: left;
+}
+
+.pub-cite-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.pub-cite-head .dl-copy-btn {
+  position: static;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.9rem;
+}
+
+.pub-cite-head + .about-text,
+.pub-cite-panel .dl-code-block {
+  margin: 0 0 1.75rem;
+}
+
+/* Wrap the long author line instead of cutting it off */
+.pub-cite-panel .dl-code-block {
+  white-space: pre-wrap;
+}
+
+/* Long DOI URLs break on narrow screens instead of running off the panel */
+.pub-cite-apa,
+.pub-cite-panel .dl-code-block {
+  overflow-wrap: anywhere;
+}
+
+.pub-cite-apa {
+  line-height: 1.6;
+}
+
+.pub-cite-doi {
   margin: 0;
+  font-size: 0.9rem;
 }

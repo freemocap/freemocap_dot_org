@@ -178,6 +178,22 @@ function feature(e, areas) {
       </a>`;
 }
 
+// APA 7 for the software citation, the way Zenodo/DataCite format it:
+// Matthis, J. S., Queen, P., & Idehen, E. (2026). Title [Computer software]. Zenodo. https://doi.org/...
+function apaSoftware(e) {
+  const f = e.fields;
+  const people = f.author.split(/\s+and\s+/).map((a) => {
+    const [last, given = ""] = a.split(",").map((x) => plain(x));
+    const initials = given.split(/[\s-]+/).filter(Boolean).map((g) => g[0] + ".").join(" ");
+    return initials ? `${last}, ${initials}` : last;
+  });
+  const names = people.length > 1 ? people.slice(0, -1).join(", ") + ", & " + people.at(-1) : people[0];
+  const kind = f.note ? ` [${plain(f.note)}]` : "";
+  const pub = f.howpublished ? ` ${plain(f.howpublished)}.` : "";
+  const doi = f.doi ? ` https://doi.org/${f.doi}` : "";
+  return `${esc(names)} (${f.year ?? "n.d."}). <i>${esc(plain(f.title))}</i>${kind}.${esc(pub)}${esc(doi)}`;
+}
+
 // ---------------------------------------------------------------- build
 
 function build() {
@@ -238,6 +254,7 @@ ${mentions.map((x) => `        <li><a href="${esc(x.e.fields.url)}" target="_bla
       ${BLOCKS.research.end}`;
 
   const doiUrl = software ? esc(software.e.fields.url) : "";
+  const apa = software ? apaSoftware(software.e) : "";
   const toolbarHtml = `${note("toolbar")}
       <div class="pub-toolbar about-text">
         <a class="text-link" href="./freemocap-publications.bib" download>BibTeX (.bib)</a>${software ? `
@@ -245,7 +262,19 @@ ${mentions.map((x) => `        <li><a href="${esc(x.e.fields.url)}" target="_bla
       </div>${software ? `
       <dialog class="video-lightbox pub-cite-dialog" aria-label="Cite FreeMoCap">
         <button type="button" class="video-lightbox-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-        <div class="dl-code-block"><button type="button" class="dl-copy-btn" data-copy-target="pub-cite-bibtex">Copy</button><code id="pub-cite-bibtex">${esc(citeRaw)}</code></div>
+        <div class="wallet-card pub-cite-panel">
+          <div class="pub-cite-head">
+            <span class="validation-kicker">APA</span>
+            <button type="button" class="dl-copy-btn" data-copy-target="pub-cite-apa">Copy</button>
+          </div>
+          <p class="about-text pub-cite-apa" id="pub-cite-apa">${apa}</p>
+          <div class="pub-cite-head">
+            <span class="validation-kicker">BibTeX</span>
+            <button type="button" class="dl-copy-btn" data-copy-target="pub-cite-bibtex">Copy</button>
+          </div>
+          <div class="dl-code-block"><code id="pub-cite-bibtex">${esc(citeRaw)}</code></div>
+          <p class="about-text pub-cite-doi">DOI <a href="${doiUrl}" target="_blank" rel="noopener">${esc(software.e.fields.doi)}</a></p>
+        </div>
       </dialog>` : ""}
       ${BLOCKS.toolbar.end}`;
 
