@@ -1547,12 +1547,14 @@ section[id] {
   line-height: 1.8;
 }
 
-.about-text a {
+.about-text a,
+.news-banner-title a {
   color: var(--accent-teal);
   text-decoration: none;
 }
 
-.about-text a:hover {
+.about-text a:hover,
+.news-banner-title a:hover {
   text-decoration: underline;
 }
 
