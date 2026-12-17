@@ -75,6 +75,16 @@ img {
   height: auto;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-primary);
@@ -848,7 +858,7 @@ section[id] {
 /* Services Section */
 .services {
   padding: 3rem 0;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-secondary);
 }
 
 .services-content {
@@ -898,7 +908,7 @@ section[id] {
 /* Community Section */
 .community {
   padding: 3rem 0;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
 }
 
 .community-grid {
@@ -1252,7 +1262,7 @@ section[id] {
 /* Cheatsheet Section */
 .cheatsheet {
   padding: 3rem 0;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
 }
 
 .cheatsheet-content {
@@ -1408,14 +1418,14 @@ section[id] {
 
 .donate-section {
   padding: 3rem 0;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
 }
 
 /* Contact Section. Continues the about-us alternation: about (primary),
-   history (secondary), validation (primary), donate (secondary), contact (primary). */
+   history (secondary), donate (primary), contact (secondary). */
 .contact-section {
   padding: 3rem 0;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-secondary);
 }
 
 .contact-primary {
@@ -1495,6 +1505,37 @@ section[id] {
 .contact-list strong {
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+/* Plain hover/focus tooltip (e.g. inline note on the Twitter link) */
+a[data-tooltip] {
+  position: relative;
+}
+
+a[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 20;
+}
+
+a[data-tooltip]:hover::after,
+a[data-tooltip]:focus-visible::after {
+  opacity: 1;
 }
 
 /* 404 */
@@ -1584,6 +1625,16 @@ section[id] {
 }
 
 /* Donate Grid */
+.donate-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.donate-cta-wrap .donate-button {
+  padding: 0.9rem 1.75rem;
+}
+
 .donate-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -3711,10 +3762,12 @@ details[open] > .dl-toggle .dl-arrow {
   color: #a4d6d9;
 }
 
-/* Validation section (About Us) */
+/* Validation section (Home). Continues the index alternation:
+   video (primary), validation (secondary), cheatsheet (primary),
+   services (secondary), community (primary). */
 .validation-section {
   padding: 3rem 0;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-secondary);
 }
 
 .validation-container {
@@ -3805,7 +3858,7 @@ details[open] > .dl-toggle .dl-arrow {
 
 .validation-list a {
   padding: 0.6rem 1rem;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
 }
 
 .validation-list a:hover {
@@ -3821,6 +3874,16 @@ details[open] > .dl-toggle .dl-arrow {
 
 .validation-list .validation-arrow {
   font-size: 0.95rem;
+}
+
+.validation-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.validation-cta .bi-arrow-up-right {
+  font-size: 0.85rem;
+  opacity: 0.8;
 }
 
 /* Papers (About Us > Validation): layout only. Visual styles come from existing

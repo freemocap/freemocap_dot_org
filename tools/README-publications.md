@@ -1,8 +1,9 @@
-# Publications list (About Us > Validation)
+# Publications list (Home > Validation)
 
-The paper lists on the About Us page are generated from one file:
+The validation paper list on the Home page is generated from one file:
 `httpdocs/dist/freemocap-publications.bib`. That same file is what people download
 (freemocap.org/freemocap-publications.bib), so the page and the download can't drift apart.
+The full publications list (including research using FreeMoCap and other mentions) lives on `docs.freemocap.org/about/validation`.
 
 ## Add a paper
 
@@ -15,7 +16,7 @@ The paper lists on the About Us page are generated from one file:
    - `featured`: on one `validation` entry, gives it the wide bar at the top.
    - Area tags: gait, balance, prosthetics, clinical, biomechanics, neuroscience, animation, language, robotics, design, data. Add new ones to `AREAS` in `build-publications.mjs`.
    - `annote`: one sentence on what the paper does with FreeMoCap. It goes in the downloaded file, not on the page.
-3. Run `node tools/build-publications.mjs`. It rewrites the three blocks marked `publications:toolbar`, `publications:validation` and `publications:research` in `about-us.html` (the hand-written "Documentation and data" links sit between them and are left alone) and stops with a message if a tag is missing or unknown.
+3. Run `node tools/build-publications.mjs`. It rewrites the two blocks marked `publications:toolbar` and `publications:validation` in `index.html` and stops with a message if a tag is missing or unknown.
 4. Commit both files.
 
 `node tools/build-publications.mjs --check` exits 1 if the page doesn't match the `.bib`.

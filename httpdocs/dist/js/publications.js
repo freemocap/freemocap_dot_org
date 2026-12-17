@@ -1,4 +1,4 @@
-// About Us > Validation: the "Cite FreeMoCap" popup and its copy button.
+// Home > Validation: the "Cite FreeMoCap" popup and its copy button.
 // Without JavaScript, "Cite FreeMoCap" opens the Zenodo record.
 (function () {
   var dialog = document.querySelector('.pub-cite-dialog');

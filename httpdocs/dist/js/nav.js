@@ -117,13 +117,10 @@
     });
   }
 
-  // ── fix Donate link(s) on about-us page ──────────────────
-  // Matches by href rather than a single data-nav lookup since there are
-  // three of these now (the About Us dropdown item, and the nav-heart in
-  // both its mobile and desktop copies) and all three need the same fix.
-  if (page === 'about-us.html') {
-    document.querySelectorAll('#site-header a[href="about-us.html#donate"]').forEach(a => {
-      a.setAttribute('href', '#donate');
+  // ── fix same-page anchors on about-us page ──────────────
+  if (page === 'about-us.html' || page === 'about-us') {
+    document.querySelectorAll('#site-header a[href^="about-us.html#"], #site-footer a[href^="about-us.html#"]').forEach(a => {
+      a.setAttribute('href', a.getAttribute('href').replace('about-us.html', ''));
     });
   }
 
@@ -244,21 +241,19 @@
       : 'none';
   });
 
-  // ── smooth scroll for anchor links (index page) ─────────
-  if (isIndex) {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          window.scrollTo({
-            top: targetEl.offsetTop - 80,
-            behavior: 'smooth',
-          });
-        }
-      });
+  // ── smooth scroll for same-page anchor links ────────────
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        window.scrollTo({
+          top: targetEl.offsetTop - 80,
+          behavior: 'smooth',
+        });
+      }
     });
-  }
+  });
 })();
