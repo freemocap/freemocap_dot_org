@@ -1,0 +1,49 @@
+name: Refresh Stats Dashboard
+on:
+  schedule:
+    # Run daily at 07:17 UTC
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: refresh-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh-stats:
+    name: Refresh SkellyPings stats
+    runs-on: ubuntu-latest
+    steps:
+    - name: Get latest code
+      uses: actions/checkout@v4
+
+    - name: Authenticate to Google Cloud (read-only Firestore)
+      uses: google-github-actions/auth@v2
+      with:
+        workload_identity_provider: projects/401698866387/locations/global/workloadIdentityPools/github-actions/providers/github
+        service_account: dashboard-reader@freemocap-user-pings.iam.gserviceaccount.com
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+
+    - name: Build live SkellyPings stats dashboard
+      run: bash tools/build-stats.sh
+
+    # Upload only the three generated stats files so scheduled refreshes never
+    # deploy unreleased site edits or conflict with FTP-Deploy-Action state.
+    - name: Upload stats assets via FTP
+      env:
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      run: |
+        set -euo pipefail
+        for f in skellypings_dashboard.html skellypings_dashboard_data.json stats_summary.json; do
+          echo "Uploading $f..."
+          curl --fail --show-error --silent --ssl -k \
+            --user "fmc:${FTP_PASSWORD}" \
+            -T "httpdocs/dist/data/$f" \
+            "ftp://198.71.57.235/httpdocs/dist/data/$f"
+        done

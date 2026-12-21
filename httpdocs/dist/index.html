@@ -195,7 +195,7 @@
   <!-- Impact Section -->
   <section id="impact" class="impact">
     <div class="container">
-      <h2 class="section-title"><i class="bi bi-bar-chart"></i> User Data</h2>
+      <h2 class="section-title"><i class="bi bi-bar-chart"></i> Stats</h2>
       <div class="stats-grid">
         <div class="stat-card purple">
           <div id="stat-users" class="stat-value">--</div>
@@ -211,8 +211,8 @@
         </div>
       </div>
       <div class="impact-cta">
-        <a href="data.html" class="cta-button cta-button-lg">
-          <i class="bi bi-bar-chart"></i> Explore Full Dashboard
+        <a href="stats.html" class="cta-button cta-button-lg">
+          <i class="bi bi-bar-chart"></i> Explore Full Stats
         </a>
       </div>
     </div>
@@ -558,29 +558,28 @@
 
   <!-- Page-specific: stats loader -->
   <script>
-    // Load stats from JSON data
+    // Load stats from lightweight summary JSON (generated alongside the dashboard)
     (async function loadHomeStats() {
       try {
-        const response = await fetch('./data/freemocap_dashboard_data.json', { cache: 'no-cache' });
+        const response = await fetch('./data/stats_summary.json', { cache: 'no-cache' });
         if (response.ok) {
-          const data = await response.json();
-          const latest = data.time_series[data.time_series.length - 1];
-          
+          const stats = await response.json();
+
           // Animate count up effect
           function animateValue(id, end, suffix = '') {
             const el = document.getElementById(id);
             if (!el) return;
-            
+
             const duration = 1500;
             const start = 0;
             const startTime = performance.now();
-            
+
             function update(currentTime) {
               const elapsed = currentTime - startTime;
               const progress = Math.min(elapsed / duration, 1);
               const easeOut = 1 - Math.pow(1 - progress, 3);
               const current = Math.floor(start + (end - start) * easeOut);
-              
+
               if (end >= 1000000) {
                 el.textContent = (current / 1000000).toFixed(1) + 'M' + suffix;
               } else if (end >= 1000) {
@@ -588,30 +587,27 @@
               } else {
                 el.textContent = current.toLocaleString() + suffix;
               }
-              
+
               if (progress < 1) {
                 requestAnimationFrame(update);
               }
             }
-            
+
             requestAnimationFrame(update);
           }
-          
-          // Count unique countries
-          const countries = new Set(data.map_data.map(m => m.country));
-          
+
           // Trigger animations when section is visible
           const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
               if (entry.isIntersecting) {
-                animateValue('stat-users', latest.cumulative_users);
-                animateValue('stat-pings', latest.cumulative_records);
-                animateValue('stat-countries', countries.size);
+                animateValue('stat-users', stats.unique_users);
+                animateValue('stat-pings', stats.total_pings);
+                animateValue('stat-countries', stats.countries);
                 observer.disconnect();
               }
             });
           }, { threshold: 0.3 });
-          
+
           const statsSection = document.getElementById('impact');
           if (statsSection) {
             observer.observe(statsSection);

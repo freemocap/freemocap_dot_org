@@ -131,7 +131,7 @@
     'services.html': 'services',
     'showcase.html': 'community', // showcase lives under Community
     'resources.html':'resources',
-    'data.html':     'data',
+    'stats.html':    'stats',
     'download.html': 'download',
   };
 

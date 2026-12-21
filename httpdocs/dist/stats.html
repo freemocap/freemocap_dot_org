@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="FreeMoCap usage statistics and global growth data." />
+  <meta name="author" content="The FreeMoCap Project" />
+  <title>Stats | The FreeMoCap Project</title>
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Stats | The FreeMoCap Project" />
+  <meta property="og:description" content="FreeMoCap usage statistics and global growth data." />
+  <meta property="og:image" content="./assets/logos/fmc-logo-3-4-22.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freemocap.org/stats.html" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FreeMoCap Stats" />
+  <meta name="twitter:description" content="FreeMoCap usage statistics and global growth data." />
+  <meta name="twitter:image" content="./assets/logos/fmc-logo-3-4-22.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="./assets/favicons/favicon-black.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+  <!-- Header (loaded by nav.js) -->
+  <div id="site-header"></div>
+
+  <!-- Unified SkellyPings V1+V2 Dashboard -->
+  <main class="stats-frame-container">
+    <div class="frame-loading" id="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading stats...</p>
+    </div>
+
+    <iframe
+      id="stats-frame"
+      class="stats-frame"
+      title="FreeMoCap Stats Dashboard"
+      src="./data/skellypings_dashboard.html"
+    ></iframe>
+  </main>
+
+  <!-- Footer (loaded by nav.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Shared nav loader -->
+  <script src="./js/nav.js"></script>
+
+  <script>
+    (function initStatsFrame() {
+      const frame = document.getElementById('stats-frame');
+      const loading = document.getElementById('loading-indicator');
+      if (!frame) return;
+
+      let resizeObserver = null;
+      let rafId = null;
+
+      function scheduleSyncHeight() {
+        if (rafId !== null) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          syncHeight();
+        });
+      }
+
+      function syncHeight() {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.body) return;
+          const container = doc.querySelector('.container');
+          const contentHeight = container
+            ? Math.ceil(container.getBoundingClientRect().height)
+            : doc.body.scrollHeight;
+          if (contentHeight > 200) {
+            const next = contentHeight + 'px';
+            if (frame.style.height !== next) {
+              frame.style.height = next;
+            }
+          }
+        } catch (e) {
+          frame.style.height = '2400px';
+        }
+      }
+
+      frame.addEventListener('load', () => {
+        if (loading) loading.classList.add('hidden');
+        syncHeight();
+
+        try {
+          const doc = frame.contentDocument;
+          if (doc && doc.body && 'ResizeObserver' in window) {
+            if (resizeObserver) resizeObserver.disconnect();
+            resizeObserver = new ResizeObserver(() => scheduleSyncHeight());
+            const container = doc.querySelector('.container');
+            resizeObserver.observe(container || doc.body);
+          }
+        } catch (e) {
+          // Ignore cross-origin errors
+        }
+
+        // Catch async Plotly and Leaflet renders after initial load
+        setTimeout(syncHeight, 400);
+        setTimeout(syncHeight, 1200);
+        setTimeout(syncHeight, 2500);
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          try {
+            if (frame.contentWindow) {
+              frame.contentWindow.dispatchEvent(new Event('resize'));
+            }
+          } catch (e) {
+            // Ignore
+          }
+          syncHeight();
+        }, 150);
+      });
+    })();
+  </script>
+</body>
+</html>

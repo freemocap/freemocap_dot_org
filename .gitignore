@@ -7,3 +7,7 @@
 # Local working docs, not part of the site
 SITE-ARCHITECTURE.md
 CLAUDE.md
+
+# Generated live SkellyPings dashboard artifacts (built by tools/build-stats.sh in CI)
+httpdocs/dist/data/skellypings_dashboard.html
+httpdocs/dist/data/skellypings_dashboard_data.json
