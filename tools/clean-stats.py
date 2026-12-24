@@ -32,22 +32,6 @@ def clean_html(html: str) -> str:
             'attr: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"',
             'attr: "Tiles &copy; Esri (Esri, DeLorme, NAVTEQ)"',
         ),
-        (
-            '"Yearly (Jan–Dec)"',
-            '"Yearly (Jan to Dec)"',
-        ),
-        (
-            '"Monthly (Day 1–30)"',
-            '"Monthly (Day 1 to 30)"',
-        ),
-        (
-            '"Yearly (Jan–Dec) · V1 vs V2"',
-            '"Yearly (Jan to Dec) · V1 vs V2"',
-        ),
-        (
-            '"Monthly (Day 1–30) · V1 vs V2"',
-            '"Monthly (Day 1 to 30) · V1 vs V2"',
-        ),
     ]
 
     for old, new in replacements:
