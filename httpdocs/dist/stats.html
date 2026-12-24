@@ -7,10 +7,10 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="description" content="FreeMoCap usage statistics and global growth data." />
   <meta name="author" content="The FreeMoCap Project" />
-  <title>Stats | The FreeMoCap Project</title>
+  <title>FreeMoCap Usage Statistics | The FreeMoCap Project</title>
 
   <!-- Open Graph / Social Media -->
-  <meta property="og:title" content="Stats | The FreeMoCap Project" />
+  <meta property="og:title" content="FreeMoCap Usage Statistics | The FreeMoCap Project" />
   <meta property="og:description" content="FreeMoCap usage statistics and global growth data." />
   <meta property="og:image" content="./assets/logos/fmc-logo-3-4-22.png" />
   <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FreeMoCap Stats" />
+  <meta name="twitter:title" content="FreeMoCap Usage Statistics" />
   <meta name="twitter:description" content="FreeMoCap usage statistics and global growth data." />
   <meta name="twitter:image" content="./assets/logos/fmc-logo-3-4-22.png" />
 
@@ -43,15 +43,10 @@
 
   <!-- Unified SkellyPings V1+V2 Dashboard -->
   <main class="stats-frame-container">
-    <div class="frame-loading" id="loading-indicator">
-      <div class="spinner"></div>
-      <p>Loading stats...</p>
-    </div>
-
     <iframe
       id="stats-frame"
       class="stats-frame"
-      title="FreeMoCap Stats Dashboard"
+      title="FreeMoCap Usage Statistics"
       src="./data/skellypings_dashboard.html"
     ></iframe>
   </main>
@@ -65,7 +60,6 @@
   <script>
     (function initStatsFrame() {
       const frame = document.getElementById('stats-frame');
-      const loading = document.getElementById('loading-indicator');
       if (!frame) return;
 
       let resizeObserver = null;
@@ -99,7 +93,6 @@
       }
 
       frame.addEventListener('load', () => {
-        if (loading) loading.classList.add('hidden');
         syncHeight();
 
         try {

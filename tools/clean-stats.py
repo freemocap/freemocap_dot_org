@@ -28,115 +28,9 @@ def clean_json_value(obj):
 
 def clean_html(html: str) -> str:
     replacements: list[tuple[str, str]] = [
-        # Header metadata: drop internal Firestore source string
-        (
-            '`Source: ${DATA.source || "skellypings"} · Generated: ${gen}`',
-            '`Updated ${gen}`',
-        ),
-        (
-            "Loading telemetry summary…",
-            "Loading stats...",
-        ),
-        # Date range: drop active days count and em-dash fallback
-        (
-            "`${st.first_date} to ${st.last_date} (${fmtInt(st.active_days)} active days)`",
-            "`${st.first_date} to ${st.last_date}`",
-        ),
-        (
-            '`V1: ${s1.first_date} to ${s1.last_date} · V2: ${s2.first_date || "—"} to ${s2.last_date || "—"}`',
-            '`V1: ${s1.first_date} to ${s1.last_date} · V2: ${s2.first_date || "--"} to ${s2.last_date || "--"}`',
-        ),
-        (
-            '"No events in selected slice"',
-            '"No data for this filter"',
-        ),
-        # Hero card subtitles: drop overlap discount note, redundant "Total app opens (V1 + V2)", and em-dash
-        (
-            "`Est. combined V1 + V2 (${overlapPct}% IP overlap discounted; -${fmtInt(st.v2_users_discounted || 0)} V2)`",
-            '"Est. combined V1 + V2"',
-        ),
-        (
-            '"Total app opens (V1 + V2)"',
-            '""',
-        ),
-        (
-            '"V1 (IP-based) / V2 (UUID-based) — independent"',
-            '"V1 (IP-based) / V2 (UUID-based)"',
-        ),
-        (
-            '"V1 pings / V2 app_opened pings"',
-            '"V1 / V2 app opens"',
-        ),
-        (
-            ': (currentEra === "v1" ? "V1 total pings" : "V2 app_opened pings");',
-            ': (currentEra === "v1" ? "V1 pings" : "V2 app opens");',
-        ),
-        # Map copy: cyan / gray instead of bright cyan / muted slate, and no semicolons or em-dashes
-        (
-            "`Showing ${fmtInt(n2)} V2 points (bright cyan, foreground) & ${fmtInt(n1)} V1 points (muted slate, legacy)`",
-            "`Showing ${fmtInt(n2)} V2 points (cyan) and ${fmtInt(n1)} V1 points (gray, legacy)`",
-        ),
-        (
-            "Approximate user locations (IP geolocated; raw IPs discarded)",
-            "Approximate user locations (IP geolocated, raw IPs discarded)",
-        ),
-        (
-            "(approximate IP geolocation; raw IPs discarded)",
-            "(approximate IP geolocation, raw IPs discarded)",
-        ),
-        (
-            '"Leaflet unavailable offline — open with internet access to render map tiles."',
-            '"Map unavailable offline. Open with internet access to render map tiles."',
-        ),
         (
             'attr: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"',
             'attr: "Tiles &copy; Esri (Esri, DeLorme, NAVTEQ)"',
-        ),
-        # Chart subtitles & labels: trim technical jargon and dashes
-        (
-            "Running total of unique anonymous user IDs",
-            "Cumulative unique users",
-        ),
-        (
-            "Running total of all telemetry pings",
-            "Cumulative app opens",
-        ),
-        (
-            "Event breakdown across instrumented telemetry hooks",
-            "Breakdown by app and event type",
-        ),
-        (
-            "Deduplicated per unique user from latest app_opened specs",
-            "One entry per user",
-        ),
-        (
-            "`Deduplicated per user (${fmtInt(hw.users_with_specs)} users reported hardware specs)`",
-            "`${fmtInt(hw.users_with_specs)} users with hardware specs`",
-        ),
-        (
-            'name: "V2 Pings (app_opened)"',
-            'name: "V2 Pings"',
-        ),
-        (
-            "`All ${fmtInt(allNames.length)} countries — V1 (IP-based) and V2 (UUID-based) shown side by side`",
-            "`All ${fmtInt(allNames.length)} countries (V1 and V2 side by side)`",
-        ),
-        (
-            '"No geographic data available in this slice yet."',
-            '"No geographic data available yet."',
-        ),
-        # Animation date placeholder and polar labels
-        (
-            '<span id="anim-date" class="anim-date">&mdash;</span>',
-            '<span id="anim-date" class="anim-date">--</span>',
-        ),
-        (
-            'document.getElementById("anim-date").textContent = "—";',
-            'document.getElementById("anim-date").textContent = "--";',
-        ),
-        (
-            'prevDate !== "—"',
-            'prevDate !== "--"',
         ),
         (
             '"Yearly (Jan–Dec)"',
@@ -153,41 +47,6 @@ def clean_html(html: str) -> str:
         (
             '"Monthly (Day 1–30) · V1 vs V2"',
             '"Monthly (Day 1 to 30) · V1 vs V2"',
-        ),
-        # Methodology note: concise, plain English, zero dashes or semicolons
-        (
-            'const v1Note = DATA.has_v1\n'
-            '          ? ` <strong>Compare V1 &amp; V2 mode</strong> plots legacy V1 (IP-based, 2022–2026) and V2 SkellyPings (UUID-based <code>${primaryEvt}</code>, 2026–present) as independent series, each counting from zero — they are never summed together.`\n'
-            '          : "";\n'
-            '        document.getElementById("methodology-note").innerHTML =\n'
-            '          `<strong>Privacy &amp; Methodology:</strong> V2 metrics are keyed to <code>${primaryEvt}</code> pings so multi-event telemetry stays apples-to-apples with V1 (all instrumented events remain visible in the Event Types chart). ` +\n'
-            '          `Each V2 user is identified by a persistent anonymous UUID (<code>telemetry_uid</code>); raw IPs are never stored. ` +\n'
-            '          `<strong>Verified</strong> events come from HMAC-signed release builds; <strong>Unverified</strong> events come from local/from-source builds.${v1Note} ` +\n'
-            '          `Excluded: ${fmtInt(ex.system_events || 0)} server system events, ` +\n'
-            '          `${fmtInt(ex.test_app_events || 0)} test-app events, and ${fmtInt(ex.missing_timestamp || 0)} events without valid timestamps.`;',
-            'const v1Note = DATA.has_v1\n'
-            '          ? ` <strong>Compare V1 &amp; V2</strong> plots legacy V1 (IP-based, 2022 to 2026) and V2 (anonymous ID, 2026 to present) as separate series.`\n'
-            '          : "";\n'
-            '        document.getElementById("methodology-note").innerHTML =\n'
-            '          `<strong>Privacy &amp; Methodology:</strong> Each V2 user is counted by a random anonymous ID, and raw IPs are never stored. ` +\n'
-            '          `<strong>Verified</strong> pings come from signed release builds. <strong>Unverified</strong> pings come from local or source builds.${v1Note}`;',
-        ),
-        # Clean up comments containing em-dashes or bright cyan / muted slate
-        (
-            "/* Tab 2: Growth Animation — compact single-viewport cockpit */",
-            "/* Tab 2: Growth Animation */",
-        ),
-        (
-            "// 5. Return frequency scatter (log-log — V2 bright foreground, V1 muted background)",
-            "// 5. Return frequency scatter (log-log)",
-        ),
-        (
-            "// 6. User Tiers (V2 bright cyan, V1 muted slate)",
-            "// 6. User Tiers (V2 cyan, V1 gray)",
-        ),
-        (
-            "// 9b. Countries (all countries — grouped V1 vs V2 in compare mode!)",
-            "// 9b. Countries (grouped V1 vs V2 in compare mode)",
         ),
     ]
 

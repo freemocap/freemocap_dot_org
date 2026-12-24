@@ -26,7 +26,7 @@ uv --directory "$WORK_DIR" sync --frozen
 uv --directory "$WORK_DIR" run --no-sync dashboard.py \
   --project "$PROJECT_ID" \
   --no-embed \
-  --title "FreeMoCap Stats" \
+  --title "FreeMoCap Usage Statistics" \
   --output-dir "$OUT_DIR"
 
 python3 "$REPO_ROOT/tools/clean-stats.py" "$OUT_DIR"
